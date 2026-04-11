@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SendFlux Media — Email Marketing for Agencies</title>
+<title>SendFlux Media — Outbound Email Marketing</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
@@ -15,12 +15,11 @@
     --bg2: #111110;
     --bg3: #1a1a17;
     --amber: #e8a030;
-    --amber-dim: #a06818;
     --amber-light: #f5c870;
     --white: #f0ede6;
     --muted: #7a7870;
-    --border: rgba(232,160,48,0.15);
     --border-dim: rgba(240,237,230,0.08);
+    --border-amber: rgba(232,160,48,0.15);
     --radius: 4px;
     --radius-lg: 8px;
   }
@@ -37,7 +36,6 @@
     overflow-x: hidden;
   }
 
-  /* NAV */
   nav {
     position: fixed;
     top: 0; left: 0; right: 0;
@@ -46,7 +44,7 @@
     align-items: center;
     justify-content: space-between;
     padding: 1.25rem 3rem;
-    background: rgba(10,10,8,0.85);
+    background: rgba(10,10,8,0.9);
     backdrop-filter: blur(16px);
     border-bottom: 0.5px solid var(--border-dim);
   }
@@ -85,11 +83,9 @@
     color: var(--bg) !important;
     padding: 0.55rem 1.4rem;
     border-radius: var(--radius);
-    font-weight: 600 !important;
-    letter-spacing: 0.06em !important;
+    font-weight: 700 !important;
   }
 
-  /* HERO */
   .hero {
     min-height: 100vh;
     display: grid;
@@ -105,77 +101,62 @@
     position: absolute;
     top: -200px; right: -200px;
     width: 700px; height: 700px;
-    background: radial-gradient(ellipse, rgba(232,160,48,0.08) 0%, transparent 65%);
+    background: radial-gradient(ellipse, rgba(232,160,48,0.07) 0%, transparent 65%);
     pointer-events: none;
   }
 
-  .hero-grid-overlay {
-    position: absolute;
-    inset: 0;
+  .grid-overlay {
+    position: absolute; inset: 0;
     background-image:
-      linear-gradient(rgba(232,160,48,0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(232,160,48,0.03) 1px, transparent 1px);
+      linear-gradient(rgba(232,160,48,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(232,160,48,0.025) 1px, transparent 1px);
     background-size: 60px 60px;
     pointer-events: none;
   }
 
   .hero-left { position: relative; z-index: 2; padding-right: 4rem; }
 
-  .hero-tag {
+  .eyebrow {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
     font-size: 0.72rem;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--amber);
     margin-bottom: 1.5rem;
   }
 
-  .hero-tag::before {
-    content: '';
-    display: block;
-    width: 24px; height: 1px;
-    background: var(--amber);
-  }
+  .eyebrow::before { content: ''; display: block; width: 24px; height: 1px; background: var(--amber); }
 
   h1 {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(4rem, 7vw, 6.5rem);
-    line-height: 0.92;
+    font-size: clamp(3.8rem, 6.5vw, 6rem);
+    line-height: 0.93;
     letter-spacing: 0.02em;
     color: var(--white);
     margin-bottom: 1.75rem;
   }
 
-  h1 em {
-    font-style: italic;
-    font-family: 'DM Serif Display', serif;
-    color: var(--amber);
-  }
+  h1 em { font-style: italic; font-family: 'DM Serif Display', serif; color: var(--amber); }
 
   .hero-sub {
     font-size: 1.05rem;
     color: var(--muted);
-    max-width: 440px;
+    max-width: 460px;
     margin-bottom: 2.5rem;
-    line-height: 1.75;
+    line-height: 1.8;
   }
 
   .hero-sub strong { color: var(--white); font-weight: 500; }
 
-  .btn-group {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
+  .btn-group { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
 
   .btn-primary {
     background: var(--amber);
     color: var(--bg);
-    padding: 0.85rem 2rem;
+    padding: 0.9rem 2.25rem;
     border-radius: var(--radius);
     font-size: 0.85rem;
     font-weight: 700;
@@ -187,75 +168,73 @@
 
   .btn-primary:hover { background: var(--amber-light); transform: translateY(-1px); }
 
-  .btn-ghost {
-    color: var(--muted);
-    font-size: 0.85rem;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    transition: color 0.2s;
-  }
-
+  .btn-ghost { color: var(--muted); font-size: 0.875rem; font-weight: 500; text-decoration: none; transition: color 0.2s; }
   .btn-ghost:hover { color: var(--white); }
 
-  .hero-right {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
+  .hero-right { position: relative; z-index: 2; }
 
-  .stat-card {
+  .process-preview {
     background: var(--bg3);
     border: 0.5px solid var(--border-dim);
     border-radius: var(--radius-lg);
-    padding: 1.25rem 1.5rem;
-    position: relative;
     overflow: hidden;
   }
 
-  .stat-card::before {
-    content: '';
-    position: absolute;
-    left: 0; top: 0; bottom: 0;
-    width: 2px;
-    background: var(--amber);
+  .process-preview-header {
+    padding: 1rem 1.5rem;
+    border-bottom: 0.5px solid var(--border-dim);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
   }
 
-  .stat-card-label {
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 0.25rem;
-  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-r { background: #ff5f57; }
+  .dot-y { background: #febc2e; }
+  .dot-g { background: #28c840; }
 
-  .stat-card-num {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 2.8rem;
-    line-height: 1;
-    color: var(--amber);
-    letter-spacing: 0.04em;
-  }
+  .preview-title { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.06em; margin-left: 0.5rem; }
 
-  .stat-card-desc {
-    font-size: 0.8rem;
-    color: var(--muted);
-    margin-top: 0.25rem;
-  }
-
-  .stat-card-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+  .ps-row {
+    display: flex;
+    align-items: flex-start;
     gap: 1rem;
+    padding: 1.1rem 1.5rem;
+    border-bottom: 0.5px solid var(--border-dim);
   }
 
-  /* SECTION SHARED */
+  .ps-row:last-child { border-bottom: none; }
+
+  .ps-badge {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    color: var(--amber);
+    background: rgba(232,160,48,0.1);
+    padding: 0.2rem 0.5rem;
+    border-radius: 2px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .ps-content h4 { font-size: 0.875rem; font-weight: 600; color: var(--white); margin-bottom: 0.2rem; }
+  .ps-content p { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+
+  .ps-status {
+    margin-left: auto;
+    flex-shrink: 0;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .s-done { background: rgba(40,200,64,0.1); color: #28c840; }
+  .s-live { background: rgba(232,160,48,0.1); color: var(--amber); }
+  .s-auto { background: rgba(240,237,230,0.06); color: var(--muted); }
+
   section { padding: 6rem 3rem; }
 
   .section-tag {
@@ -263,178 +242,125 @@
     align-items: center;
     gap: 0.5rem;
     font-size: 0.72rem;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--amber);
     margin-bottom: 1rem;
   }
 
-  .section-tag::before {
-    content: '';
-    display: block;
-    width: 16px; height: 1px;
-    background: var(--amber);
-  }
+  .section-tag::before { content: ''; display: block; width: 16px; height: 1px; background: var(--amber); }
 
   h2 {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    font-size: clamp(2.4rem, 3.8vw, 3.4rem);
     letter-spacing: 0.03em;
     line-height: 1.05;
     color: var(--white);
+    margin-bottom: 1rem;
   }
 
-  h2 em {
-    font-style: italic;
-    font-family: 'DM Serif Display', serif;
-    color: var(--amber);
-  }
+  h2 em { font-style: italic; font-family: 'DM Serif Display', serif; color: var(--amber); }
 
-  /* LOGOS / TRUST */
   .trust-bar {
-    padding: 2.5rem 3rem;
+    padding: 2rem 3rem;
+    background: var(--bg2);
     border-top: 0.5px solid var(--border-dim);
     border-bottom: 0.5px solid var(--border-dim);
-    background: var(--bg2);
     display: flex;
     align-items: center;
-    gap: 3rem;
-    overflow: hidden;
-  }
-
-  .trust-label {
-    font-size: 0.72rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--muted);
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-
-  .trust-logos {
-    display: flex;
-    align-items: center;
-    gap: 3.5rem;
-    opacity: 0.35;
-    flex: 1;
+    gap: 2rem;
     flex-wrap: wrap;
   }
 
-  .trust-logos span {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.2rem;
-    letter-spacing: 0.1em;
-    color: var(--white);
-    white-space: nowrap;
-  }
+  .trust-label { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
 
-  /* SERVICES */
-  .services-grid {
+  .trust-pills { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+  .trust-pill { font-size: 0.75rem; font-weight: 500; color: var(--muted); border: 0.5px solid var(--border-dim); border-radius: 20px; padding: 0.3rem 0.85rem; }
+
+  .dark-bg { background: var(--bg2); }
+
+  .hiw-intro { max-width: 560px; margin-bottom: 4rem; }
+  .hiw-intro p { color: var(--muted); font-size: 0.95rem; margin-top: 1rem; line-height: 1.8; }
+
+  .hiw-steps {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5px;
-    margin-top: 4rem;
-    border: 1.5px solid var(--border-dim);
+    grid-template-columns: repeat(4, 1fr);
+    border: 0.5px solid var(--border-dim);
     border-radius: var(--radius-lg);
     overflow: hidden;
   }
 
-  .service-card {
-    background: var(--bg2);
-    padding: 2.5rem 2rem;
-    transition: background 0.25s;
+  .hiw-step {
+    padding: 2rem 1.75rem;
+    background: var(--bg3);
+    border-right: 0.5px solid var(--border-dim);
     position: relative;
   }
 
-  .service-card:hover { background: var(--bg3); }
+  .hiw-step:last-child { border-right: none; }
 
-  .service-num {
+  .step-num {
     font-family: 'Bebas Neue', sans-serif;
     font-size: 3rem;
-    color: rgba(232,160,48,0.12);
+    color: rgba(232,160,48,0.1);
     line-height: 1;
     margin-bottom: 1rem;
-    letter-spacing: 0.04em;
   }
 
-  .service-icon {
-    width: 40px; height: 40px;
-    background: rgba(232,160,48,0.1);
+  .step-icon {
+    width: 36px; height: 36px;
+    background: rgba(232,160,48,0.08);
     border-radius: var(--radius);
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 1.25rem;
-  }
-
-  .service-icon svg { width: 20px; height: 20px; stroke: var(--amber); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-
-  .service-card h3 {
-    font-family: 'Manrope', sans-serif;
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--white);
-    margin-bottom: 0.75rem;
-    letter-spacing: 0.01em;
-  }
-
-  .service-card p {
-    font-size: 0.875rem;
-    color: var(--muted);
-    line-height: 1.7;
-  }
-
-  /* HOW IT WORKS */
-  .hiw-section { background: var(--bg2); }
-
-  .hiw-grid {
-    display: grid;
-    grid-template-columns: 1fr 2px 1fr 2px 1fr 2px 1fr;
-    gap: 0;
-    margin-top: 4rem;
-    align-items: start;
-  }
-
-  .hiw-divider {
-    background: var(--border-dim);
-    height: 100%;
-    min-height: 120px;
-  }
-
-  .hiw-step {
-    padding: 0 2rem;
-  }
-
-  .hiw-step-num {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 0.9rem;
-    color: var(--amber);
-    letter-spacing: 0.16em;
     margin-bottom: 1rem;
   }
 
-  .hiw-step h3 {
-    font-family: 'Manrope', sans-serif;
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: var(--white);
-    margin-bottom: 0.6rem;
-  }
+  .step-icon svg { width: 18px; height: 18px; stroke: var(--amber); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 
-  .hiw-step p {
-    font-size: 0.82rem;
-    color: var(--muted);
-    line-height: 1.65;
-  }
+  .hiw-step h3 { font-size: 0.9rem; font-weight: 600; color: var(--white); margin-bottom: 0.6rem; line-height: 1.3; }
+  .hiw-step p { font-size: 0.8rem; color: var(--muted); line-height: 1.65; }
 
-  /* PRICING */
-  .pricing-grid {
+  .deliverables-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 1.25rem;
+    gap: 1px;
+    background: var(--border-dim);
+    border: 0.5px solid var(--border-dim);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
     margin-top: 3.5rem;
   }
+
+  .del-card { background: var(--bg2); padding: 2rem 1.75rem; transition: background 0.2s; }
+  .del-card:hover { background: var(--bg3); }
+
+  .del-num { font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; color: rgba(232,160,48,0.1); line-height: 1; margin-bottom: 0.75rem; }
+  .del-card h3 { font-size: 0.9rem; font-weight: 600; color: var(--white); margin-bottom: 0.6rem; }
+  .del-card p { font-size: 0.8rem; color: var(--muted); line-height: 1.65; }
+
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+  .why-left p { color: var(--muted); font-size: 0.95rem; line-height: 1.8; margin-top: 1rem; }
+
+  .why-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .why-stat {
+    background: var(--bg2);
+    border: 0.5px solid var(--border-dim);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+  }
+
+  .why-num { font-family: 'Bebas Neue', sans-serif; font-size: 2.6rem; color: var(--amber); line-height: 1; letter-spacing: 0.04em; }
+  .why-label { font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem; line-height: 1.5; }
+
+  .pricing-intro { max-width: 520px; margin-bottom: 3.5rem; }
+  .pricing-intro p { color: var(--muted); font-size: 0.95rem; margin-top: 1rem; line-height: 1.8; }
+
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
 
   .pricing-card {
     background: var(--bg2);
@@ -442,15 +368,13 @@
     border-radius: var(--radius-lg);
     padding: 2.25rem 2rem;
     position: relative;
+    display: flex;
+    flex-direction: column;
     transition: border-color 0.2s;
   }
 
-  .pricing-card:hover { border-color: rgba(232,160,48,0.3); }
-
-  .pricing-card.featured {
-    border-color: var(--amber);
-    background: var(--bg3);
-  }
+  .pricing-card:hover { border-color: rgba(232,160,48,0.25); }
+  .pricing-card.featured { border-color: var(--amber); background: var(--bg3); }
 
   .featured-badge {
     position: absolute;
@@ -463,78 +387,44 @@
     text-transform: uppercase;
     padding: 0.3rem 1rem;
     border-radius: 0 0 var(--radius) var(--radius);
+    white-space: nowrap;
   }
 
-  .pricing-tier {
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--amber);
-    margin-bottom: 0.75rem;
-  }
+  .plan-name { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--amber); margin-bottom: 1rem; }
 
-  .pricing-price {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 3rem;
-    letter-spacing: 0.04em;
-    color: var(--white);
-    line-height: 1;
-    margin-bottom: 0.25rem;
-  }
+  .fee-row { display: flex; align-items: baseline; gap: 0.4rem; margin-bottom: 0.3rem; }
+  .fee-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .fee-amount { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; color: var(--white); letter-spacing: 0.04em; }
+  .fee-note { font-size: 0.72rem; color: var(--muted); }
 
-  .pricing-price sup {
-    font-size: 1.4rem;
-    vertical-align: super;
-    line-height: 0;
-    margin-right: 2px;
-  }
+  .divider { height: 0.5px; background: var(--border-dim); margin: 0.75rem 0; }
 
-  .pricing-cadence {
-    font-size: 0.8rem;
-    color: var(--muted);
-    margin-bottom: 1.5rem;
-  }
+  .monthly-row { display: flex; align-items: baseline; gap: 0.4rem; margin-bottom: 0.25rem; }
+  .monthly-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .monthly-price { font-family: 'Bebas Neue', sans-serif; font-size: 2.6rem; color: var(--white); letter-spacing: 0.04em; line-height: 1; }
+  .monthly-price sup { font-size: 1.2rem; vertical-align: super; line-height: 0; }
 
-  .pricing-desc {
-    font-size: 0.85rem;
-    color: var(--muted);
-    margin-bottom: 1.75rem;
-    line-height: 1.65;
-    padding-bottom: 1.5rem;
-    border-bottom: 0.5px solid var(--border-dim);
-  }
+  .cadence { font-size: 0.78rem; color: var(--muted); margin-bottom: 1.25rem; }
 
-  .pricing-features {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
-    margin-bottom: 2rem;
-  }
+  .plan-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.65; margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 0.5px solid var(--border-dim); }
 
-  .pricing-features li {
-    font-size: 0.83rem;
-    color: var(--muted);
-    display: flex;
-    align-items: flex-start;
-    gap: 0.6rem;
-  }
+  .plan-features { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 2rem; flex: 1; }
 
-  .pricing-features li::before {
+  .plan-features li { font-size: 0.82rem; color: var(--muted); display: flex; align-items: flex-start; gap: 0.6rem; }
+
+  .plan-features li::before {
     content: '';
     display: block;
-    width: 14px;
-    height: 14px;
+    width: 14px; height: 14px;
     flex-shrink: 0;
-    margin-top: 4px;
+    margin-top: 3px;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 7l3.5 3.5L12 3.5' stroke='%23e8a030' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E") center/contain no-repeat;
   }
 
-  .pricing-cta {
+  .stripe-btn {
     display: block;
     text-align: center;
-    padding: 0.8rem;
+    padding: 0.85rem;
     border-radius: var(--radius);
     font-size: 0.82rem;
     font-weight: 700;
@@ -542,299 +432,54 @@
     text-transform: uppercase;
     text-decoration: none;
     transition: all 0.2s;
+    width: 100%;
   }
 
-  .pricing-cta-outline {
-    border: 1px solid var(--border-dim);
-    color: var(--muted);
-  }
+  .stripe-outline { border: 1px solid var(--border-dim); color: var(--muted); }
+  .stripe-outline:hover { border-color: var(--amber); color: var(--amber); }
+  .stripe-fill { background: var(--amber); color: var(--bg); }
+  .stripe-fill:hover { background: var(--amber-light); }
 
-  .pricing-cta-outline:hover {
-    border-color: var(--amber);
-    color: var(--amber);
-  }
+  .stripe-note { text-align: center; font-size: 0.72rem; color: var(--muted); margin-top: 0.6rem; }
 
-  .pricing-cta-fill {
-    background: var(--amber);
-    color: var(--bg);
-  }
-
-  .pricing-cta-fill:hover { background: var(--amber-light); }
-
-  /* RESULTS */
-  .results-section {
+  .faq-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 5rem;
-    align-items: center;
-  }
-
-  .results-stats {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-  }
-
-  .result-stat {
-    background: var(--bg2);
+    gap: 1px;
+    background: var(--border-dim);
     border: 0.5px solid var(--border-dim);
     border-radius: var(--radius-lg);
-    padding: 1.5rem;
-  }
-
-  .result-stat-num {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 2.8rem;
-    color: var(--amber);
-    line-height: 1;
-    letter-spacing: 0.04em;
-  }
-
-  .result-stat-label {
-    font-size: 0.8rem;
-    color: var(--muted);
-    margin-top: 0.3rem;
-  }
-
-  /* ONBOARD FORM */
-  .onboard-section { background: var(--bg2); }
-
-  .onboard-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6rem;
-    align-items: start;
+    overflow: hidden;
     margin-top: 3.5rem;
   }
 
-  .onboard-left p {
-    color: var(--muted);
-    font-size: 0.95rem;
-    line-height: 1.75;
-    margin-top: 1.25rem;
-    margin-bottom: 2rem;
-  }
+  .faq-item { background: var(--bg3); padding: 2rem 1.75rem; }
+  .faq-item h3 { font-size: 0.9rem; font-weight: 600; color: var(--white); margin-bottom: 0.65rem; line-height: 1.4; }
+  .faq-item p { font-size: 0.82rem; color: var(--muted); line-height: 1.7; }
 
-  .onboard-checklist {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-  }
+  footer { padding: 4rem 3rem 2.5rem; border-top: 0.5px solid var(--border-dim); }
 
-  .onboard-checklist li {
-    font-size: 0.85rem;
-    color: var(--muted);
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
 
-  .onboard-checklist li::before {
-    content: '';
-    display: block;
-    width: 18px; height: 18px;
-    flex-shrink: 0;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Crect x='0.5' y='0.5' width='17' height='17' rx='3' stroke='%23e8a030' fill='rgba(232,160,48,0.1)'/%3E%3Cpath d='M5 9l3 3 5-5' stroke='%23e8a030' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E") center/contain no-repeat;
-  }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 0.08em; color: var(--white); margin-bottom: 0.75rem; }
+  .footer-logo span { color: var(--amber); }
+  .footer-brand p { font-size: 0.82rem; color: var(--muted); line-height: 1.75; max-width: 280px; }
 
-  /* FORM */
-  .contact-form {
-    background: var(--bg3);
-    border: 0.5px solid var(--border-dim);
-    border-radius: var(--radius-lg);
-    padding: 2.5rem;
-  }
-
-  .form-title {
-    font-family: 'Manrope', sans-serif;
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: var(--white);
-    margin-bottom: 1.75rem;
-  }
-
-  .form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-    margin-bottom: 1rem;
-  }
-
-  .form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-    margin-bottom: 1rem;
-  }
-
-  .form-group label {
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  .form-group input,
-  .form-group select,
-  .form-group textarea {
-    background: var(--bg);
-    border: 0.5px solid var(--border-dim);
-    border-radius: var(--radius);
-    padding: 0.75rem 1rem;
-    color: var(--white);
-    font-family: 'Manrope', sans-serif;
-    font-size: 0.875rem;
-    outline: none;
-    transition: border-color 0.2s;
-    width: 100%;
-    appearance: none;
-  }
-
-  .form-group input::placeholder,
-  .form-group textarea::placeholder { color: var(--muted); }
-
-  .form-group input:focus,
-  .form-group select:focus,
-  .form-group textarea:focus { border-color: var(--amber); }
-
-  .form-group select {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%237a7870' stroke-width='1.2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 1rem center;
-    background-size: 10px;
-    cursor: pointer;
-  }
-
-  .form-group textarea { resize: vertical; min-height: 90px; }
-
-  .form-submit {
-    width: 100%;
-    background: var(--amber);
-    color: var(--bg);
-    border: none;
-    padding: 1rem;
-    border-radius: var(--radius);
-    font-family: 'Manrope', sans-serif;
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: background 0.2s, transform 0.15s;
-    margin-top: 0.5rem;
-  }
-
-  .form-submit:hover { background: var(--amber-light); transform: translateY(-1px); }
-
-  .form-privacy {
-    text-align: center;
-    font-size: 0.75rem;
-    color: var(--muted);
-    margin-top: 0.75rem;
-  }
-
-  /* FOOTER */
-  footer {
-    padding: 4rem 3rem 2.5rem;
-    border-top: 0.5px solid var(--border-dim);
-  }
-
-  .footer-grid {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1fr;
-    gap: 3rem;
-    margin-bottom: 3rem;
-  }
-
-  .footer-brand-logo {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.5rem;
-    letter-spacing: 0.08em;
-    color: var(--white);
-    margin-bottom: 0.75rem;
-  }
-
-  .footer-brand-logo span { color: var(--amber); }
-
-  .footer-brand p {
-    font-size: 0.82rem;
-    color: var(--muted);
-    line-height: 1.7;
-    max-width: 280px;
-  }
-
-  .footer-col h4 {
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 1.25rem;
-  }
-
+  .footer-col h4 { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.25rem; }
   .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
-
-  .footer-col ul a {
-    font-size: 0.85rem;
-    color: var(--muted);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-
+  .footer-col ul a { font-size: 0.85rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
   .footer-col ul a:hover { color: var(--white); }
 
-  .footer-bottom {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-top: 2rem;
-    border-top: 0.5px solid var(--border-dim);
-    font-size: 0.78rem;
-    color: var(--muted);
-  }
+  .footer-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 2rem; border-top: 0.5px solid var(--border-dim); font-size: 0.78rem; color: var(--muted); }
 
-  /* SUCCESS STATE */
-  .form-success {
-    display: none;
-    text-align: center;
-    padding: 2rem;
-  }
-
-  .form-success.visible { display: block; }
-
-  .form-success-icon {
-    width: 56px; height: 56px;
-    background: rgba(232,160,48,0.1);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 1rem;
-  }
-
-  .form-success-icon svg { width: 24px; height: 24px; stroke: var(--amber); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-
-  /* ANIMATIONS */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .hero-left > * {
-    opacity: 0;
-    animation: fadeUp 0.7s ease forwards;
-  }
-
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-left > * { opacity: 0; animation: fadeUp 0.65s ease forwards; }
   .hero-left > *:nth-child(1) { animation-delay: 0.1s; }
-  .hero-left > *:nth-child(2) { animation-delay: 0.2s; }
-  .hero-left > *:nth-child(3) { animation-delay: 0.35s; }
+  .hero-left > *:nth-child(2) { animation-delay: 0.22s; }
+  .hero-left > *:nth-child(3) { animation-delay: 0.36s; }
   .hero-left > *:nth-child(4) { animation-delay: 0.5s; }
+  .hero-right { opacity: 0; animation: fadeUp 0.65s ease 0.5s forwards; }
 
-  .hero-right { opacity: 0; animation: fadeUp 0.7s ease 0.55s forwards; }
-
-  /* MOBILE */
   @media (max-width: 900px) {
     nav { padding: 1rem 1.5rem; }
     .nav-links { display: none; }
@@ -842,341 +487,352 @@
     .hero-left { padding-right: 0; }
     .hero-right { display: none; }
     section { padding: 4rem 1.5rem; }
-    .services-grid { grid-template-columns: 1fr; }
-    .hiw-grid { grid-template-columns: 1fr; }
-    .hiw-divider { display: none; }
-    .hiw-step { padding: 0 0 1.5rem; }
+    .hiw-steps { grid-template-columns: 1fr; }
+    .deliverables-grid { grid-template-columns: 1fr; }
     .pricing-grid { grid-template-columns: 1fr; }
-    .results-section { grid-template-columns: 1fr; }
-    .onboard-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .why-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .faq-grid { grid-template-columns: 1fr; }
     .footer-grid { grid-template-columns: 1fr 1fr; }
     .trust-bar { flex-direction: column; align-items: flex-start; gap: 1rem; }
-    .form-row { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
 
-<!-- NAV -->
 <nav>
   <a href="#" class="nav-logo">SendFlux <span>Media</span></a>
   <ul class="nav-links">
-    <li><a href="#services">Services</a></li>
     <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#what-you-get">What You Get</a></li>
     <li><a href="#pricing">Pricing</a></li>
-    <li><a href="#results">Results</a></li>
-    <li><a href="#onboard" class="nav-cta">Get Started</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#pricing" class="nav-cta">Get Started</a></li>
   </ul>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-grid-overlay"></div>
+  <div class="grid-overlay"></div>
   <div class="hero-left">
-    <div class="hero-tag">Email Marketing Partner for Agencies</div>
-    <h1>Your Clients'<br><em>Inbox,</em><br>Dominated.</h1>
+    <div class="eyebrow">Outbound Email Marketing</div>
+    <h1>We Fill Your<br>Pipeline With<br><em>Ready</em><br>Customers.</h1>
     <p class="hero-sub">
-      SendFlux Media is the <strong>white-label email engine</strong> agencies plug in when they want to deliver elite email marketing results — without building the infrastructure themselves.
+      SendFlux Media builds and runs a <strong>dedicated cold email system</strong> for your business — finding your ideal customers, emailing them daily, and delivering only the warm, interested replies straight to your inbox.
     </p>
     <div class="btn-group">
-      <a href="#onboard" class="btn-primary">Start Your Retainer</a>
-      <a href="#pricing" class="btn-ghost">View Pricing →</a>
+      <a href="#pricing" class="btn-primary">See Plans & Pricing</a>
+      <a href="#how-it-works" class="btn-ghost">How it works →</a>
     </div>
   </div>
   <div class="hero-right">
-    <div class="stat-card-row">
-      <div class="stat-card">
-        <div class="stat-card-label">Industry Avg. Open Rate</div>
-        <div class="stat-card-num">38%</div>
-        <div class="stat-card-desc">Top-performing email campaigns, per Klaviyo 2024 benchmarks</div>
+    <div class="process-preview">
+      <div class="process-preview-header">
+        <div class="dot dot-r"></div>
+        <div class="dot dot-y"></div>
+        <div class="dot dot-g"></div>
+        <span class="preview-title">sendfluxmedia.com — your campaign</span>
       </div>
-      <div class="stat-card">
-        <div class="stat-card-label">Email Marketing ROI</div>
-        <div class="stat-card-num">$42</div>
-        <div class="stat-card-desc">Returned per $1 spent — the highest ROI of any digital channel</div>
+      <div class="ps-row">
+        <div class="ps-badge">01</div>
+        <div class="ps-content">
+          <h4>Domain & Infrastructure Built</h4>
+          <p>Sending domain purchased, warmed, and authenticated</p>
+        </div>
+        <span class="ps-status s-done">Done</span>
       </div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-card-label">Why Agencies Outsource Email</div>
-      <div class="stat-card-num">73%</div>
-      <div class="stat-card-desc">Of agencies say email is too execution-heavy to manage in-house at scale</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-card-label">Deliverability Standard</div>
-      <div class="stat-card-num">99%+</div>
-      <div class="stat-card-desc">SPF · DKIM · DMARC configured on every account we manage</div>
+      <div class="ps-row">
+        <div class="ps-badge">02</div>
+        <div class="ps-content">
+          <h4>Target Lead List Sourced</h4>
+          <p>Verified contacts matching your ideal customer</p>
+        </div>
+        <span class="ps-status s-done">Done</span>
+      </div>
+      <div class="ps-row">
+        <div class="ps-badge">03</div>
+        <div class="ps-content">
+          <h4>Cold Emails Sending Daily</h4>
+          <p>Personalized sequences going out to new prospects</p>
+        </div>
+        <span class="ps-status s-live">Live</span>
+      </div>
+      <div class="ps-row">
+        <div class="ps-badge">04</div>
+        <div class="ps-content">
+          <h4>Warm Leads Forwarded to You</h4>
+          <p>AI screens every reply — only interested prospects reach you</p>
+        </div>
+        <span class="ps-status s-auto">Automated</span>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- TRUST BAR -->
 <div class="trust-bar">
-  <span class="trust-label">Built for agencies serving</span>
-  <div class="trust-logos">
-    <span>Shopify Brands</span>
-    <span>B2B SaaS</span>
-    <span>DTC Startups</span>
-    <span>Professional Services</span>
-    <span>Health & Wellness</span>
-    <span>Real Estate</span>
+  <span class="trust-label">Works for businesses in</span>
+  <div class="trust-pills">
+    <span class="trust-pill">Home Services</span>
+    <span class="trust-pill">Professional Services</span>
+    <span class="trust-pill">Real Estate</span>
+    <span class="trust-pill">B2B Consulting</span>
+    <span class="trust-pill">Recruiting & Staffing</span>
+    <span class="trust-pill">Med Spas & Aesthetics</span>
+    <span class="trust-pill">Marketing Agencies</span>
+    <span class="trust-pill">Commercial Cleaning</span>
   </div>
 </div>
 
-<!-- SERVICES -->
-<section id="services">
-  <div class="section-tag">What We Deliver</div>
-  <h2>Full-Spectrum <em>Email</em><br>Campaign Management</h2>
-  <div class="services-grid">
-    <div class="service-card">
-      <div class="service-num">01</div>
-      <div class="service-icon">
+<!-- HOW IT WORKS -->
+<section id="how-it-works" class="dark-bg">
+  <div class="hiw-intro">
+    <div class="section-tag">The Process</div>
+    <h2>Set Up Once.<br><em>Leads</em> Every Month.</h2>
+    <p>We handle the entire cold email system for you — infrastructure, leads, sending, and filtering. You pay a one-time setup fee to get everything built, then a flat monthly retainer to keep leads flowing. You don't touch anything except replying to the warm prospects we deliver to your inbox.</p>
+  </div>
+  <div class="hiw-steps">
+    <div class="hiw-step">
+      <div class="step-num">01</div>
+      <div class="step-icon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      </div>
+      <h3>We Build Your Email Infrastructure</h3>
+      <p>We buy a sending domain close to yours, configure full authentication (SPF, DKIM, DMARC), and warm it up over several weeks so your emails land in inboxes — never spam. Your main domain is never touched or put at risk.</p>
+    </div>
+    <div class="hiw-step">
+      <div class="step-num">02</div>
+      <div class="step-icon">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      </div>
+      <h3>We Find Your Target Customers</h3>
+      <p>We source a verified list of contacts that match your ideal customer — filtered by industry, location, job title, company size, or whatever fits your business. Fresh leads are added to your pipeline every single month.</p>
+    </div>
+    <div class="hiw-step">
+      <div class="step-num">03</div>
+      <div class="step-icon">
         <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
       </div>
-      <h3>Campaign Strategy & Copywriting</h3>
-      <p>We build email strategies rooted in your client's funnel goals — then write the copy that converts. Every email is tested, refined, and built to perform.</p>
+      <h3>We Send Cold Emails Daily</h3>
+      <p>We write personalized email sequences and send them to fresh prospects every day on your behalf. Hundreds of potential customers hear about your business each week — completely automatically, without you lifting a finger.</p>
     </div>
-    <div class="service-card">
-      <div class="service-num">02</div>
-      <div class="service-icon">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M8.46 8.46a5 5 0 0 0 0 7.07"/></svg>
-      </div>
-      <h3>Automated Flows & Sequences</h3>
-      <p>Welcome series, abandonment flows, re-engagement campaigns — we design and implement automation sequences that work 24/7 to retain and upsell customers.</p>
-    </div>
-    <div class="service-card">
-      <div class="service-num">03</div>
-      <div class="service-icon">
-        <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-      </div>
-      <h3>List Management & Segmentation</h3>
-      <p>Clean lists. Smart segments. Behavioral triggers. We manage your client's email database so the right message hits the right person at exactly the right time.</p>
-    </div>
-    <div class="service-card">
-      <div class="service-num">04</div>
-      <div class="service-icon">
-        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-      </div>
-      <h3>Template Design & Coding</h3>
-      <p>Pixel-perfect, mobile-responsive HTML email templates. Brand-consistent, deliverability-optimized, and tested across 40+ email clients before a single send.</p>
-    </div>
-    <div class="service-card">
-      <div class="service-num">05</div>
-      <div class="service-icon">
-        <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-      </div>
-      <h3>Analytics & Monthly Reporting</h3>
-      <p>Clear, client-ready reporting every month. Open rates, revenue attribution, list growth, A/B test results — everything packaged for your agency to present.</p>
-    </div>
-    <div class="service-card">
-      <div class="service-num">06</div>
-      <div class="service-icon">
+    <div class="hiw-step">
+      <div class="step-num">04</div>
+      <div class="step-icon">
         <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
       </div>
-      <h3>Deliverability & Technical Setup</h3>
-      <p>SPF, DKIM, DMARC, domain warming, IP reputation management. We handle the technical infrastructure that keeps your clients out of spam folders and in front of audiences.</p>
+      <h3>AI Filters Replies — You Only Get Warm Leads</h3>
+      <p>Every reply is screened automatically by AI. Interested prospects get forwarded to your inbox. Unsubscribes, out-of-offices, and negatives are handled without you seeing them. You only hear from people who want to talk.</p>
     </div>
   </div>
 </section>
 
-<!-- HOW IT WORKS -->
-<section id="how-it-works" class="hiw-section">
-  <div class="section-tag">The Process</div>
-  <h2>Simple to Start,<br><em>Powerful</em> at Scale</h2>
-  <div class="hiw-grid">
-    <div class="hiw-step">
-      <div class="hiw-step-num">STEP 01</div>
-      <h3>Onboard & Audit</h3>
-      <p>We start with a full audit of your client's current email setup, list health, and deliverability. You fill out one brief — we handle everything else.</p>
+<!-- WHAT YOU GET -->
+<section id="what-you-get">
+  <div class="section-tag">Deliverables</div>
+  <h2>Everything Included.<br><em>Nothing</em> to Manage.</h2>
+  <div class="deliverables-grid">
+    <div class="del-card">
+      <div class="del-num">01</div>
+      <h3>Dedicated Sending Domain</h3>
+      <p>We buy and configure a sending domain that looks like your business. Your main domain stays completely clean and your sender reputation stays protected.</p>
     </div>
-    <div class="hiw-divider"></div>
-    <div class="hiw-step">
-      <div class="hiw-step-num">STEP 02</div>
-      <h3>Strategy & Build</h3>
-      <p>We map out a 90-day campaign calendar, design the templates, and build the automation sequences — all in your client's ESP under your agency branding.</p>
+    <div class="del-card">
+      <div class="del-num">02</div>
+      <h3>Full Technical Setup</h3>
+      <p>SPF, DKIM, DMARC, domain warming, inbox rotation — all configured correctly so your emails actually land in front of people and get read.</p>
     </div>
-    <div class="hiw-divider"></div>
-    <div class="hiw-step">
-      <div class="hiw-step-num">STEP 03</div>
-      <h3>Launch & Optimize</h3>
-      <p>Campaigns go live. We monitor performance daily, run A/B tests weekly, and continuously refine open rates, clicks, and conversions throughout the month.</p>
+    <div class="del-card">
+      <div class="del-num">03</div>
+      <h3>Monthly Targeted Lead Lists</h3>
+      <p>Verified contacts built around your ideal customer profile. Fresh leads sourced and added every month so your pipeline never runs out of people to reach.</p>
     </div>
-    <div class="hiw-divider"></div>
-    <div class="hiw-step">
-      <div class="hiw-step-num">STEP 04</div>
-      <h3>Report & Grow</h3>
-      <p>Each month you receive a white-label report you can send directly to your client. We strategize for the next month and scale what's working.</p>
+    <div class="del-card">
+      <div class="del-num">04</div>
+      <h3>Written Email Sequences</h3>
+      <p>We write every email — subject lines, body copy, and follow-ups. Crafted to feel personal and get real replies from the right people, not mass-blast marketing fluff.</p>
+    </div>
+    <div class="del-card">
+      <div class="del-num">05</div>
+      <h3>Daily Automated Sending</h3>
+      <p>Emails go out to fresh prospects every single day. Your outreach never stops, never takes a day off, and never requires your attention to keep running.</p>
+    </div>
+    <div class="del-card">
+      <div class="del-num">06</div>
+      <h3>AI-Filtered Lead Delivery</h3>
+      <p>Every reply screened by AI. Only warm, interested prospects get forwarded to you. No noise, no sorting through junk — just people ready to hear more about your business.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY COLD EMAIL -->
+<section class="dark-bg">
+  <div class="why-grid">
+    <div class="why-left">
+      <div class="section-tag">Why It Works</div>
+      <h2>Cold Email Is The<br><em>Fastest</em> Way To<br>Get New Clients.</h2>
+      <p>Paid ads require big budgets and constant management. SEO takes months to see results. Referrals are unpredictable. Cold email outbound lets you go directly to your ideal customer — today — without waiting for them to find you.</p>
+      <p>Most businesses don't do it because it requires infrastructure, copywriting, lead sourcing, and daily execution. That's exactly what SendFlux Media handles for you — end to end.</p>
+    </div>
+    <div class="why-stats">
+      <div class="why-stat">
+        <div class="why-num">$42</div>
+        <div class="why-label">Returned per $1 spent on email — the highest ROI of any digital channel</div>
+      </div>
+      <div class="why-stat">
+        <div class="why-num">4B+</div>
+        <div class="why-label">Email users worldwide — bigger than every social media platform combined</div>
+      </div>
+      <div class="why-stat">
+        <div class="why-num">6×</div>
+        <div class="why-label">Higher transaction rates from email vs social media outreach</div>
+      </div>
+      <div class="why-stat">
+        <div class="why-num">5 days</div>
+        <div class="why-label">Average time from sign-up to your first cold emails going out</div>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- PRICING -->
 <section id="pricing">
-  <div class="section-tag">Retainer Plans</div>
-  <h2>Transparent Pricing,<br><em>Real</em> Results</h2>
+  <div class="pricing-intro">
+    <div class="section-tag">Plans & Pricing</div>
+    <h2>One-Time Setup.<br><em>Monthly</em> Leads.</h2>
+    <p>Pay once to get your entire cold email system built from scratch. Then a flat monthly retainer keeps your lead pipeline running non-stop. No long-term contracts — cancel anytime with 30 days notice.</p>
+  </div>
   <div class="pricing-grid">
 
     <div class="pricing-card">
-      <div class="pricing-tier">Starter</div>
-      <div class="pricing-price"><sup>$</sup>997</div>
-      <div class="pricing-cadence">/ month · per client</div>
-      <div class="pricing-desc">For agencies onboarding their first email client or testing a new channel for an existing account.</div>
-      <ul class="pricing-features">
-        <li>Up to 4 campaign sends/month</li>
-        <li>1 automated flow (welcome or nurture)</li>
-        <li>List segmentation setup</li>
-        <li>2 template designs included</li>
-        <li>Monthly performance report</li>
-        <li>Deliverability configuration</li>
-        <li>Slack / email support</li>
+      <div class="plan-name">Starter</div>
+      <div class="fee-row">
+        <span class="fee-label">Setup</span>
+        <span class="fee-amount">$497</span>
+        <span class="fee-note">one time</span>
+      </div>
+      <div class="divider"></div>
+      <div class="monthly-row">
+        <span class="monthly-label">Then</span>
+        <span class="monthly-price"><sup>$</sup>597</span>
+      </div>
+      <div class="cadence">/ month</div>
+      <div class="plan-desc">For businesses that want a consistent stream of new leads without the overhead of a sales team or paid ads.</div>
+      <ul class="plan-features">
+        <li>1 dedicated sending domain set up & warmed</li>
+        <li>Up to 500 targeted contacts per month</li>
+        <li>3-step email sequence written for you</li>
+        <li>Daily automated sending</li>
+        <li>AI reply filtering & lead screening</li>
+        <li>Warm leads forwarded to your inbox</li>
+        <li>Monthly fresh lead list</li>
+        <li>Email support</li>
       </ul>
-      <a href="#onboard" class="pricing-cta pricing-cta-outline">Get Started</a>
+      <!-- Replace YOUR_STRIPE_STARTER_LINK with your actual Stripe payment link -->
+      <a href="YOUR_STRIPE_STARTER_LINK" class="stripe-btn stripe-outline" target="_blank">Get Started — Pay Now</a>
+      <p class="stripe-note">Secure checkout via Stripe</p>
     </div>
 
     <div class="pricing-card featured">
       <div class="featured-badge">Most Popular</div>
-      <div class="pricing-tier">Growth</div>
-      <div class="pricing-price"><sup>$</sup>1,997</div>
-      <div class="pricing-cadence">/ month · per client</div>
-      <div class="pricing-desc">For agencies ready to make email a core revenue channel. Full-funnel coverage and deep optimization.</div>
-      <ul class="pricing-features">
-        <li>Up to 10 campaign sends/month</li>
-        <li>3 automated flows built out</li>
-        <li>Advanced segmentation & tagging</li>
-        <li>5 custom template designs</li>
-        <li>A/B testing every campaign</li>
-        <li>White-label monthly report</li>
-        <li>Priority Slack & email support</li>
+      <div class="plan-name">Growth</div>
+      <div class="fee-row">
+        <span class="fee-label">Setup</span>
+        <span class="fee-amount">$497</span>
+        <span class="fee-note">one time</span>
+      </div>
+      <div class="divider"></div>
+      <div class="monthly-row">
+        <span class="monthly-label">Then</span>
+        <span class="monthly-price"><sup>$</sup>997</span>
+      </div>
+      <div class="cadence">/ month</div>
+      <div class="plan-desc">For businesses serious about growth. Higher sending volume, more leads per month, and faster pipeline results.</div>
+      <ul class="plan-features">
+        <li>2 dedicated sending domains set up & warmed</li>
+        <li>Up to 1,500 targeted contacts per month</li>
+        <li>5-step email sequence written for you</li>
+        <li>Daily automated sending</li>
+        <li>AI reply filtering & lead screening</li>
+        <li>Warm leads forwarded to your inbox</li>
+        <li>Monthly fresh lead list</li>
+        <li>Sequence optimization every 30 days</li>
+        <li>Priority email support</li>
       </ul>
-      <a href="#onboard" class="pricing-cta pricing-cta-fill">Get Started</a>
+      <!-- Replace YOUR_STRIPE_GROWTH_LINK with your actual Stripe payment link -->
+      <a href="YOUR_STRIPE_GROWTH_LINK" class="stripe-btn stripe-fill" target="_blank">Get Started — Pay Now</a>
+      <p class="stripe-note">Secure checkout via Stripe</p>
     </div>
 
     <div class="pricing-card">
-      <div class="pricing-tier">Scale</div>
-      <div class="pricing-price"><sup>$</sup>3,497</div>
-      <div class="pricing-cadence">/ month · per client</div>
-      <div class="pricing-desc">For high-volume clients with large lists, multiple product lines, and aggressive revenue goals from email.</div>
-      <ul class="pricing-features">
-        <li>Unlimited campaign sends</li>
-        <li>Full automation suite (5+ flows)</li>
-        <li>Advanced behavioral segmentation</li>
-        <li>Unlimited template designs</li>
-        <li>Weekly A/B testing program</li>
-        <li>Revenue attribution dashboard</li>
+      <div class="plan-name">Scale</div>
+      <div class="fee-row">
+        <span class="fee-label">Setup</span>
+        <span class="fee-amount">$997</span>
+        <span class="fee-note">one time</span>
+      </div>
+      <div class="divider"></div>
+      <div class="monthly-row">
+        <span class="monthly-label">Then</span>
+        <span class="monthly-price"><sup>$</sup>1,797</span>
+      </div>
+      <div class="cadence">/ month</div>
+      <div class="plan-desc">Maximum volume for businesses that want a completely full pipeline and to dominate outreach in their market.</div>
+      <ul class="plan-features">
+        <li>4 dedicated sending domains set up & warmed</li>
+        <li>Up to 5,000 targeted contacts per month</li>
+        <li>Multi-sequence campaigns written</li>
+        <li>Daily automated sending</li>
+        <li>AI reply filtering & lead screening</li>
+        <li>Warm leads forwarded to your inbox</li>
+        <li>Bi-weekly fresh lead list refresh</li>
+        <li>Ongoing A/B sequence testing</li>
         <li>Dedicated account manager</li>
-        <li>List growth strategy included</li>
-        <li>Priority Slack & email support</li>
+        <li>Priority email & Slack support</li>
       </ul>
-      <a href="#onboard" class="pricing-cta pricing-cta-outline">Get Started</a>
+      <!-- Replace YOUR_STRIPE_SCALE_LINK with your actual Stripe payment link -->
+      <a href="YOUR_STRIPE_SCALE_LINK" class="stripe-btn stripe-outline" target="_blank">Get Started — Pay Now</a>
+      <p class="stripe-note">Secure checkout via Stripe</p>
     </div>
 
   </div>
 </section>
 
-<!-- RESULTS -->
-<section id="results">
-  <div class="results-section">
-    <div>
-      <div class="section-tag">Why It Works</div>
-      <h2>Email Still Has<br>The Highest <em>ROI</em><br>Of Any Channel.</h2>
-      <p style="color: var(--muted); margin-top: 1.5rem; font-size: 0.95rem; line-height: 1.8; max-width: 440px;">
-        For every $1 spent on email marketing, brands see an average return of $36–$42. But most agencies leave that revenue on the table because email is execution-heavy.
-        <br><br>
-        SendFlux Media handles all of it — so your agency captures the upside without hiring a full-time email team.
-      </p>
+<!-- FAQ -->
+<section id="faq" class="dark-bg">
+  <div class="section-tag">FAQ</div>
+  <h2>Common <em>Questions</em></h2>
+  <div class="faq-grid">
+    <div class="faq-item">
+      <h3>Will this work for my type of business?</h3>
+      <p>Cold email outbound works best for B2B businesses and local service companies where there's a real decision-maker to reach. Industries like home services, professional services, consulting, real estate, recruiting, and agencies tend to see strong results. If we don't think it's a good fit for you, we'll tell you before you sign up.</p>
     </div>
-    <div class="results-stats">
-      <div class="result-stat">
-        <div class="result-stat-num">$42</div>
-        <div class="result-stat-label">Returned per $1 spent on email — industry average ROI</div>
-      </div>
-      <div class="result-stat">
-        <div class="result-stat-num">99%+</div>
-        <div class="result-stat-label">Deliverability target we configure for every account</div>
-      </div>
-      <div class="result-stat">
-        <div class="result-stat-num">4B+</div>
-        <div class="result-stat-label">Email users worldwide — the largest owned channel on the internet</div>
-      </div>
-      <div class="result-stat">
-        <div class="result-stat-num">5 days</div>
-        <div class="result-stat-label">Average onboarding time from sign-up to first campaign live</div>
-      </div>
+    <div class="faq-item">
+      <h3>What do I actually have to do?</h3>
+      <p>Almost nothing. After you sign up, we'll ask you a few questions about your business and who your ideal customer is. From there we handle everything — setup, lead sourcing, writing, and daily sending. Your only job is to reply to the warm leads that land in your inbox.</p>
     </div>
-  </div>
-</section>
-
-<!-- ONBOARD -->
-<section id="onboard" class="onboard-section">
-  <div class="section-tag">Get Started</div>
-  <h2>Ready to Add <em>Email</em><br>to Your Agency Stack?</h2>
-  <div class="onboard-grid">
-    <div class="onboard-left">
-      <p>Fill out the form and we'll reach out within one business day to get you set up. We'll audit your first client account at no charge before you commit.</p>
-      <ul class="onboard-checklist">
-        <li>No long-term contracts — month-to-month</li>
-        <li>White-label friendly — your brand, our engine</li>
-        <li>Works with Klaviyo, Mailchimp, ActiveCampaign, HubSpot, and more</li>
-        <li>Onboarding completed within 5 business days</li>
-        <li>Cancel any time with 30 days notice</li>
-      </ul>
+    <div class="faq-item">
+      <h3>How quickly will I start getting leads?</h3>
+      <p>Setup takes about 5 business days. New domains need a short warming period before we send at full volume to protect deliverability. Most clients start seeing replies within the first 2–3 weeks. Volume increases steadily as the sending domain builds its reputation.</p>
     </div>
-    <div class="onboard-right">
-      <div class="contact-form" id="contact-form">
-        <div class="form-title">Get Your Free Email Audit</div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>First Name</label>
-            <input type="text" placeholder="Alex" id="fname">
-          </div>
-          <div class="form-group">
-            <label>Last Name</label>
-            <input type="text" placeholder="Rivera" id="lname">
-          </div>
-        </div>
-        <div class="form-group">
-          <label>Agency Name</label>
-          <input type="text" placeholder="Your Agency LLC" id="agency">
-        </div>
-        <div class="form-group">
-          <label>Work Email</label>
-          <input type="email" placeholder="alex@youragency.com" id="email">
-        </div>
-        <div class="form-group">
-          <label>Plan You're Interested In</label>
-          <select id="plan">
-            <option value="">Select a plan...</option>
-            <option value="starter">Starter — $997/mo</option>
-            <option value="growth">Growth — $1,997/mo</option>
-            <option value="scale">Scale — $3,497/mo</option>
-            <option value="unsure">Not sure yet</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>ESP Your Client Uses</label>
-          <select id="esp">
-            <option value="">Select platform...</option>
-            <option value="klaviyo">Klaviyo</option>
-            <option value="mailchimp">Mailchimp</option>
-            <option value="active-campaign">ActiveCampaign</option>
-            <option value="hubspot">HubSpot</option>
-            <option value="other">Other / Not sure</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Tell Us About Your Client & Goals</label>
-          <textarea placeholder="What does your client sell? What are their email goals? Any challenges?" id="notes"></textarea>
-        </div>
-        <button class="form-submit" onclick="handleSubmit()">Submit — We'll Take It From Here</button>
-        <p class="form-privacy">No calls. No pressure. We'll follow up via email within 1 business day.</p>
-      </div>
-
-      <div class="form-success" id="form-success">
-        <div class="form-success-icon">
-          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-        </div>
-        <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 0.04em; margin-bottom: 0.5rem;">You're In.</h3>
-        <p style="color: var(--muted); font-size: 0.9rem;">We'll reach out within one business day to schedule your free discovery call. Check your inbox — and your spam folder just in case.</p>
-      </div>
+    <div class="faq-item">
+      <h3>Is cold email legal?</h3>
+      <p>Yes. We operate in full compliance with CAN-SPAM in the US and applicable regulations internationally. Every email includes a clear unsubscribe option and we maintain proper sender authentication. We only contact business email addresses — never consumer lists.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What if I want to cancel?</h3>
+      <p>No long-term contracts. Cancel anytime with 30 days written notice sent to hello@sendfluxmedia.com. Your retainer runs to the end of the current billing period and won't renew. The one-time setup fee is non-refundable as that work is completed upfront.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How does the AI lead filtering work?</h3>
+      <p>Every reply to your cold emails is automatically screened. The AI classifies each response as interested, not interested, out of office, or unsubscribe request. Only the interested ones get forwarded to you. Everything else is handled automatically — you never see the noise.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Will the emails look like they come from me?</h3>
+      <p>Yes. We use a sending domain that closely matches your business name — if you're acmeroofing.com we might use getacmeroofing.com or acmeroofing.co. The emails are written to sound personal and come from a real person at your company, not a mass-marketing blast.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Can I upgrade or change my plan later?</h3>
+      <p>Yes. You can upgrade at any time and the change takes effect immediately. Downgrading is available at your next billing cycle. Just email hello@sendfluxmedia.com and we'll handle it.</p>
     </div>
   </div>
 </section>
@@ -1185,27 +841,22 @@
 <footer>
   <div class="footer-grid">
     <div class="footer-brand">
-      <div class="footer-brand-logo">SendFlux <span>Media</span></div>
-      <p>The email marketing engine built for agencies. White-label campaigns, expert execution, measurable results — every month.</p>
+      <div class="footer-logo">SendFlux <span>Media</span></div>
+      <p>Outbound email marketing for businesses that want a full pipeline. We build the system, source the leads, send the emails, and deliver warm prospects straight to your inbox — every month.</p>
     </div>
     <div class="footer-col">
-      <h4>Services</h4>
+      <h4>Service</h4>
       <ul>
-        <li><a href="#services">Campaign Management</a></li>
-        <li><a href="#services">Email Automation</a></li>
-        <li><a href="#services">List Segmentation</a></li>
-        <li><a href="#services">Template Design</a></li>
-        <li><a href="#services">Analytics & Reporting</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#what-you-get">What You Get</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
       </ul>
     </div>
     <div class="footer-col">
-      <h4>Company</h4>
+      <h4>Contact</h4>
       <ul>
-        <li><a href="#">About</a></li>
-        <li><a href="#how-it-works">How It Works</a></li>
-        <li><a href="#pricing">Pricing</a></li>
-        <li><a href="#results">Results</a></li>
-        <li><a href="#onboard">Contact</a></li>
+        <li><a href="mailto:hello@sendfluxmedia.com">hello@sendfluxmedia.com</a></li>
       </ul>
     </div>
     <div class="footer-col">
@@ -1224,68 +875,5 @@
   </div>
 </footer>
 
-<script>
-async function handleSubmit() {
-  const fname = document.getElementById('fname').value.trim();
-  const lname = document.getElementById('lname').value.trim();
-  const email = document.getElementById('email').value.trim();
-  const agency = document.getElementById('agency').value.trim();
-  const plan = document.getElementById('plan').value;
-  const esp = document.getElementById('esp').value;
-  const notes = document.getElementById('notes').value.trim();
-
-  if (!fname || !email || !agency) {
-    alert('Please fill in your name, agency, and email to continue.');
-    return;
-  }
-
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    alert('Please enter a valid email address.');
-    return;
-  }
-
-  const btn = document.querySelector('.form-submit');
-  btn.textContent = 'Sending...';
-  btn.disabled = true;
-
-  try {
-    const res = await fetch('https://formspree.io/f/maqlrypl', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ name: fname + ' ' + lname, email, agency, plan, esp, notes })
-    });
-
-    if (res.ok) {
-      document.getElementById('contact-form').style.display = 'none';
-      const success = document.getElementById('form-success');
-      success.classList.add('visible');
-      success.style.background = 'var(--bg3)';
-      success.style.border = '0.5px solid var(--border-dim)';
-      success.style.borderRadius = '8px';
-      success.style.padding = '3rem 2rem';
-    } else {
-      btn.textContent = 'Submit — We\'ll Take It From Here';
-      btn.disabled = false;
-      alert('Something went wrong. Please try again or email us directly.');
-    }
-  } catch (e) {
-    btn.textContent = 'Submit — We\'ll Take It From Here';
-    btn.disabled = false;
-    alert('Something went wrong. Please try again.');
-  }
-}
-
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', function(e) {
-    const target = document.querySelector(this.getAttribute('href'));
-    if (target) {
-      e.preventDefault();
-      const offset = 80;
-      const top = target.getBoundingClientRect().top + window.scrollY - offset;
-      window.scrollTo({ top, behavior: 'smooth' });
-    }
-  });
-});
-</script>
 </body>
 </html>
