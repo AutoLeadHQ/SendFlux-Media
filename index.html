@@ -911,7 +911,7 @@
 
 <!-- TRUST BAR -->
 <div class="trust-bar">
-  <span class="trust-label">Trusted by agencies working with</span>
+  <span class="trust-label">Built for agencies serving</span>
   <div class="trust-logos">
     <span>Shopify Brands</span>
     <span>B2B SaaS</span>
@@ -1112,7 +1112,7 @@
   <h2>Ready to Add <em>Email</em><br>to Your Agency Stack?</h2>
   <div class="onboard-grid">
     <div class="onboard-left">
-      <p>Fill out the form and we'll reach out within one business day to schedule your free discovery call. We'll audit your first client account at no charge before you commit.</p>
+      <p>Fill out the form and we'll reach out within one business day to get you set up. We'll audit your first client account at no charge before you commit.</p>
       <ul class="onboard-checklist">
         <li>No long-term contracts — month-to-month</li>
         <li>White-label friendly — your brand, our engine</li>
@@ -1123,7 +1123,7 @@
     </div>
     <div class="onboard-right">
       <div class="contact-form" id="contact-form">
-        <div class="form-title">Request a Discovery Call</div>
+        <div class="form-title">Get Your Free Email Audit</div>
         <div class="form-row">
           <div class="form-group">
             <label>First Name</label>
@@ -1164,11 +1164,11 @@
           </select>
         </div>
         <div class="form-group">
-          <label>Anything Else?</label>
-          <textarea placeholder="Tell us about your client, goals, or any questions..." id="notes"></textarea>
+          <label>Tell Us About Your Client & Goals</label>
+          <textarea placeholder="What does your client sell? What are their email goals? Any challenges?" id="notes"></textarea>
         </div>
-        <button class="form-submit" onclick="handleSubmit()">Request Discovery Call</button>
-        <p class="form-privacy">No spam. No hard sell. Just a conversation.</p>
+        <button class="form-submit" onclick="handleSubmit()">Submit — We'll Take It From Here</button>
+        <p class="form-privacy">No calls. No pressure. We'll follow up via email within 1 business day.</p>
       </div>
 
       <div class="form-success" id="form-success">
@@ -1220,16 +1220,20 @@
     </div>
   </div>
   <div class="footer-bottom">
-    <span>&copy; 2025 SendFlux Media. All rights reserved.</span>
+    <span>&copy; 2026 SendFlux Media. All rights reserved.</span>
     <span>sendfluxmedia.com</span>
   </div>
 </footer>
 
 <script>
-function handleSubmit() {
+async function handleSubmit() {
   const fname = document.getElementById('fname').value.trim();
+  const lname = document.getElementById('lname').value.trim();
   const email = document.getElementById('email').value.trim();
   const agency = document.getElementById('agency').value.trim();
+  const plan = document.getElementById('plan').value;
+  const esp = document.getElementById('esp').value;
+  const notes = document.getElementById('notes').value.trim();
 
   if (!fname || !email || !agency) {
     alert('Please fill in your name, agency, and email to continue.');
@@ -1241,13 +1245,35 @@ function handleSubmit() {
     return;
   }
 
-  document.getElementById('contact-form').style.display = 'none';
-  const success = document.getElementById('form-success');
-  success.classList.add('visible');
-  success.style.background = 'var(--bg3)';
-  success.style.border = '0.5px solid var(--border-dim)';
-  success.style.borderRadius = 'var(--border-radius-lg)';
-  success.style.padding = '3rem 2rem';
+  const btn = document.querySelector('.form-submit');
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+
+  try {
+    const res = await fetch('https://formspree.io/f/maqlrypl', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ name: fname + ' ' + lname, email, agency, plan, esp, notes })
+    });
+
+    if (res.ok) {
+      document.getElementById('contact-form').style.display = 'none';
+      const success = document.getElementById('form-success');
+      success.classList.add('visible');
+      success.style.background = 'var(--bg3)';
+      success.style.border = '0.5px solid var(--border-dim)';
+      success.style.borderRadius = '8px';
+      success.style.padding = '3rem 2rem';
+    } else {
+      btn.textContent = 'Submit — We\'ll Take It From Here';
+      btn.disabled = false;
+      alert('Something went wrong. Please try again or email us directly.');
+    }
+  } catch (e) {
+    btn.textContent = 'Submit — We\'ll Take It From Here';
+    btn.disabled = false;
+    alert('Something went wrong. Please try again.');
+  }
 }
 
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
