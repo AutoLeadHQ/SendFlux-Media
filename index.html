@@ -5,10 +5,16 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SendFlux Media — Outbound Email Marketing</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/bebas-neue-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-serif-display-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  @font-face { font-family: 'Bebas Neue'; font-weight: 400; font-display: swap; src: url(fonts/bebas-neue-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'Manrope'; font-weight: 300 700; font-display: swap; src: url(fonts/manrope-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'DM Serif Display'; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/dm-serif-display-italic-latin.woff2) format('woff2'); }
+  /* Same-width stand-ins, so text does not move when the fonts arrive */
+  @font-face { font-family: 'Bebas Fallback'; src: local('Arial'), local('Liberation Sans'), local('Roboto'); size-adjust: 57%; }
+  @font-face { font-family: 'Manrope Fallback'; src: local('Arial'), local('Liberation Sans'), local('Roboto'); size-adjust: 102%; }
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
@@ -18,7 +24,7 @@
     --amber: #e8a030;
     --amber-light: #f5c870;
     --white: #f0ede6;
-    --muted: #7a7870;
+    --muted: #a3a096;
     --border-dim: rgba(240,237,230,0.08);
     --border-amber: rgba(232,160,48,0.15);
     --radius: 4px;
@@ -30,7 +36,7 @@
   body {
     background: var(--bg);
     color: var(--white);
-    font-family: 'Manrope', sans-serif;
+    font-family: 'Manrope', 'Manrope Fallback', sans-serif;
     font-weight: 400;
     font-size: 16px;
     line-height: 1.7;
@@ -51,13 +57,14 @@
   }
 
   .nav-logo {
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif;
     font-size: 1.6rem;
     letter-spacing: 0.08em;
     color: var(--white);
     text-decoration: none;
   }
 
+  .nav-logo { white-space: nowrap; }
   .nav-logo span { color: var(--amber); }
 
   .nav-links {
@@ -132,7 +139,7 @@
   .eyebrow::before { content: ''; display: block; width: 24px; height: 1px; background: var(--amber); }
 
   h1 {
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif;
     font-size: clamp(3.8rem, 6.5vw, 6rem);
     line-height: 0.93;
     letter-spacing: 0.02em;
@@ -207,7 +214,7 @@
   .ps-row:last-child { border-bottom: none; }
 
   .ps-badge {
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif;
     font-size: 0.72rem;
     letter-spacing: 0.12em;
     color: var(--amber);
@@ -218,8 +225,8 @@
     margin-top: 2px;
   }
 
-  .ps-content h4 { font-size: 0.875rem; font-weight: 600; color: var(--white); margin-bottom: 0.2rem; }
-  .ps-content p { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+  .ps-title { font-size: 0.875rem; font-weight: 600; color: var(--white); margin-bottom: 0.2rem; }
+  .ps-content p:not(.ps-title) { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
 
   .ps-status {
     margin-left: auto;
@@ -253,7 +260,7 @@
   .section-tag::before { content: ''; display: block; width: 16px; height: 1px; background: var(--amber); }
 
   h2 {
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif;
     font-size: clamp(2.4rem, 3.8vw, 3.4rem);
     letter-spacing: 0.03em;
     line-height: 1.05;
@@ -303,9 +310,9 @@
   .hiw-step:last-child { border-right: none; }
 
   .step-num {
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif;
     font-size: 3rem;
-    color: rgba(232,160,48,0.1);
+    color: rgba(232,160,48,0.55);
     line-height: 1;
     margin-bottom: 1rem;
   }
@@ -339,7 +346,7 @@
   .del-card { background: var(--bg2); padding: 2rem 1.75rem; transition: background 0.2s; }
   .del-card:hover { background: var(--bg3); }
 
-  .del-num { font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; color: rgba(232,160,48,0.1); line-height: 1; margin-bottom: 0.75rem; }
+  .del-num { font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif; font-size: 2.5rem; color: rgba(232,160,48,0.55); line-height: 1; margin-bottom: 0.75rem; }
   .del-card h3 { font-size: 0.9rem; font-weight: 600; color: var(--white); margin-bottom: 0.6rem; }
   .del-card p { font-size: 0.8rem; color: var(--muted); line-height: 1.65; }
 
@@ -355,7 +362,7 @@
     padding: 1.5rem;
   }
 
-  .why-num { font-family: 'Bebas Neue', sans-serif; font-size: 2.6rem; color: var(--amber); line-height: 1; letter-spacing: 0.04em; }
+  .why-num { font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif; font-size: 2.6rem; color: var(--amber); line-height: 1; letter-spacing: 0.04em; }
   .why-label { font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem; line-height: 1.5; }
 
   .pricing-intro { max-width: 520px; margin-bottom: 3.5rem; }
@@ -395,14 +402,14 @@
 
   .fee-row { display: flex; align-items: baseline; gap: 0.4rem; margin-bottom: 0.3rem; }
   .fee-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
-  .fee-amount { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; color: var(--white); letter-spacing: 0.04em; }
+  .fee-amount { font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif; font-size: 1.6rem; color: var(--white); letter-spacing: 0.04em; }
   .fee-note { font-size: 0.72rem; color: var(--muted); }
 
   .divider { height: 0.5px; background: var(--border-dim); margin: 0.75rem 0; }
 
   .monthly-row { display: flex; align-items: baseline; gap: 0.4rem; margin-bottom: 0.25rem; }
   .monthly-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
-  .monthly-price { font-family: 'Bebas Neue', sans-serif; font-size: 2.6rem; color: var(--white); letter-spacing: 0.04em; line-height: 1; }
+  .monthly-price { font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif; font-size: 2.6rem; color: var(--white); letter-spacing: 0.04em; line-height: 1; }
   .monthly-price sup { font-size: 1.2rem; vertical-align: super; line-height: 0; }
 
   .cadence { font-size: 0.78rem; color: var(--muted); margin-bottom: 1.25rem; }
@@ -462,7 +469,7 @@
 
   .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
 
-  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 0.08em; color: var(--white); margin-bottom: 0.75rem; }
+  .footer-logo { font-family: 'Bebas Neue', 'Bebas Fallback', sans-serif; font-size: 1.5rem; letter-spacing: 0.08em; color: var(--white); margin-bottom: 0.75rem; }
   .footer-logo span { color: var(--amber); }
   .footer-brand p { font-size: 0.82rem; color: var(--muted); line-height: 1.75; max-width: 280px; }
 
@@ -474,16 +481,16 @@
   .footer-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 2rem; border-top: 0.5px solid var(--border-dim); font-size: 0.78rem; color: var(--muted); }
 
   @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-  .hero-left > * { opacity: 0; animation: fadeUp 0.65s ease forwards; }
-  .hero-left > *:nth-child(1) { animation-delay: 0.1s; }
-  .hero-left > *:nth-child(2) { animation-delay: 0.22s; }
-  .hero-left > *:nth-child(3) { animation-delay: 0.36s; }
-  .hero-left > *:nth-child(4) { animation-delay: 0.5s; }
   .hero-right { opacity: 0; animation: fadeUp 0.65s ease 0.5s forwards; }
 
   @media (max-width: 900px) {
     nav { padding: 1rem 1.5rem; }
-    .nav-links { display: none; }
+    .nav-links li:not(:last-child) { display: none; }
+    .nav-links a, .btn-ghost, .footer-col ul a { display: inline-flex; align-items: center; min-height: 44px; }
+    .footer-col ul { gap: 0; }
+    .footer-col h4 { margin-bottom: 0.5rem; }
+    footer { padding: 3rem 1.5rem 2rem; }
+    .footer-brand { grid-column: 1 / -1; }
     .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 4rem; }
     .hero-left { padding-right: 0; }
     .hero-right { display: none; }
@@ -493,8 +500,13 @@
     .pricing-grid { grid-template-columns: 1fr; }
     .why-grid { grid-template-columns: 1fr; gap: 3rem; }
     .faq-grid { grid-template-columns: 1fr; }
-    .footer-grid { grid-template-columns: 1fr 1fr; }
-    .trust-bar { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem 1.5rem; }
+    .trust-bar { flex-direction: column; align-items: flex-start; gap: 1rem; padding: 2rem 1.5rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .hero-right { opacity: 1; animation: none; }
   }
 </style>
 </head>
@@ -511,6 +523,7 @@
   </ul>
 </nav>
 
+<main>
 <!-- HERO -->
 <section class="hero">
   <div class="grid-overlay"></div>
@@ -536,7 +549,7 @@
       <div class="ps-row">
         <div class="ps-badge">01</div>
         <div class="ps-content">
-          <h4>Domain & Infrastructure Built</h4>
+          <p class="ps-title">Domain & Infrastructure Built</p>
           <p>Sending domain purchased, warmed, and authenticated</p>
         </div>
         <span class="ps-status s-done">Done</span>
@@ -544,7 +557,7 @@
       <div class="ps-row">
         <div class="ps-badge">02</div>
         <div class="ps-content">
-          <h4>Target Lead List Sourced</h4>
+          <p class="ps-title">Target Lead List Sourced</p>
           <p>Verified contacts matching your ideal customer</p>
         </div>
         <span class="ps-status s-done">Done</span>
@@ -552,7 +565,7 @@
       <div class="ps-row">
         <div class="ps-badge">03</div>
         <div class="ps-content">
-          <h4>Cold Emails Sending Daily</h4>
+          <p class="ps-title">Cold Emails Sending Daily</p>
           <p>Personalized sequences going out to new prospects</p>
         </div>
         <span class="ps-status s-live">Live</span>
@@ -560,7 +573,7 @@
       <div class="ps-row">
         <div class="ps-badge">04</div>
         <div class="ps-content">
-          <h4>Warm Leads Forwarded to You</h4>
+          <p class="ps-title">Warm Leads Forwarded to You</p>
           <p>AI screens every reply — only interested prospects reach you</p>
         </div>
         <span class="ps-status s-auto">Automated</span>
@@ -835,6 +848,8 @@
   </div>
 </section>
 
+</main>
+
 <!-- FOOTER -->
 <footer>
   <div class="footer-grid">
@@ -888,7 +903,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     if (target) {
       e.preventDefault();
       const top = target.getBoundingClientRect().top + window.scrollY - 80;
-      window.scrollTo({ top, behavior: 'smooth' });
+      window.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }
   });
 });
