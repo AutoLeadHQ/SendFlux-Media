@@ -255,7 +255,8 @@
 
   .form-group:last-child { margin-bottom: 0; }
 
-  label {
+  label,
+  .group-label {
     font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.1em;
@@ -277,7 +278,7 @@
     padding: 0.8rem 1rem;
     color: var(--white);
     font-family: 'Manrope', sans-serif;
-    font-size: 0.875rem;
+    font-size: 1rem;
     outline: none;
     transition: border-color 0.2s;
     width: 100%;
@@ -340,6 +341,18 @@
     border-color: var(--amber);
     background: rgba(232,160,48,0.05);
   }
+
+  .radio-card input:focus-visible + .radio-label { outline: 2px solid var(--amber-light); outline-offset: 2px; }
+
+  .radio-grid.three { grid-template-columns: 1fr 1fr 1fr; gap: 0.6rem; }
+
+  /* ERRORS */
+  .field-error { font-size: 0.8rem; color: #ff9b8a; margin-top: 0.1rem; line-height: 1.5; }
+  [aria-invalid="true"]:not([role="radiogroup"]) { border-color: #ff9b8a !important; }
+  [role="radiogroup"][aria-invalid="true"] .radio-label { border-color: #ff9b8a; }
+  .form-error { font-size: 0.9rem; line-height: 1.6; color: var(--white); background: rgba(255,155,138,0.08); border: 1px solid #ff9b8a; border-radius: var(--radius); padding: 0.9rem 1rem; margin-bottom: 1rem; }
+  .form-error a { color: var(--amber); }
+  #success-title:focus { outline: none; }
 
   .radio-label:hover { border-color: rgba(232,160,48,0.3); }
 
@@ -616,7 +629,7 @@
     .form-area { padding: 2rem 1.5rem; border-right: none; }
     .sidebar { display: none; }
     .form-row { grid-template-columns: 1fr; }
-    .radio-grid { grid-template-columns: 1fr; }
+    .radio-grid, .radio-grid.three { grid-template-columns: 1fr; }
     .page-footer { flex-direction: column; gap: 0.5rem; text-align: center; }
   }
 </style>
@@ -632,7 +645,7 @@
   <div class="hero-inner">
     <div class="eyebrow">Payment Confirmed</div>
     <h1>Let's Get Your<br><em>Pipeline</em> Running.</h1>
-    <p class="hero-sub">Fill out the form below so we can build your cold email system. The more detail you give us, the better we can target your ideal customers. We'll have everything live within 5 business days.</p>
+    <p class="hero-sub">Fill out the form below so we can build your cold email system. The more detail you give us, the better we can target your ideal customers. Setup takes about 5 business days, and sending volume builds from there as your new domain warms up.</p>
   </div>
 </div>
 
@@ -662,7 +675,7 @@
 
   <!-- FORM -->
   <div class="form-area">
-    <div id="onboarding-form">
+    <form id="onboarding-form" novalidate>
 
       <!-- SECTION 1 -->
       <div class="form-section">
@@ -672,34 +685,34 @@
 
         <div class="form-row">
           <div class="form-group">
-            <label>First Name <span class="required">*</span></label>
-            <input type="text" id="fname" placeholder="Alex">
+            <label for="fname">First Name <span class="required">*</span></label>
+            <input type="text" id="fname" autocomplete="given-name" required placeholder="Alex">
           </div>
           <div class="form-group">
-            <label>Last Name <span class="required">*</span></label>
-            <input type="text" id="lname" placeholder="Rivera">
+            <label for="lname">Last Name <span class="required">*</span></label>
+            <input type="text" id="lname" autocomplete="family-name" required placeholder="Rivera">
           </div>
         </div>
 
         <div class="form-group">
-          <label>Business Name <span class="required">*</span></label>
-          <input type="text" id="business_name" placeholder="Acme Roofing LLC">
+          <label for="business_name">Business Name <span class="required">*</span></label>
+          <input type="text" id="business_name" autocomplete="organization" required placeholder="Acme Roofing LLC">
         </div>
 
         <div class="form-group">
-          <label>Your Email Address <span class="required">*</span></label>
-          <input type="email" id="email" placeholder="alex@yourbusiness.com">
+          <label for="email">Your Email Address <span class="required">*</span></label>
+          <input type="email" id="email" autocomplete="email" required placeholder="alex@yourbusiness.com">
           <span class="field-hint">This is where we'll send your warm leads every time someone replies interested.</span>
         </div>
 
         <div class="form-group">
-          <label>Business Website</label>
-          <input type="url" id="website" placeholder="https://yourbusiness.com">
+          <label for="website">Business Website</label>
+          <input type="url" id="website" autocomplete="url" placeholder="https://yourbusiness.com">
         </div>
 
         <div class="form-group">
-          <label>Phone Number</label>
-          <input type="tel" id="phone" placeholder="(555) 000-0000">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" autocomplete="tel" placeholder="(555) 000-0000">
           <span class="field-hint">Optional — only used if we need to reach you about your account.</span>
         </div>
       </div>
@@ -711,28 +724,28 @@
         <div class="section-desc">This is the most important section. The better we understand your business and ideal customer, the more accurately we can target and convert the right people for you.</div>
 
         <div class="form-group">
-          <label>What does your business do? <span class="required">*</span></label>
-          <textarea id="what_you_do" placeholder="e.g. We install and repair HVAC systems for homeowners and small commercial buildings in the Omaha area."></textarea>
+          <label for="what_you_do">What does your business do? <span class="required">*</span></label>
+          <textarea id="what_you_do" required placeholder="e.g. We install and repair HVAC systems for offices, shops and apartment buildings in the Omaha area."></textarea>
         </div>
 
         <div class="form-group">
-          <label>Who is your ideal customer? <span class="required">*</span></label>
-          <textarea id="ideal_customer" placeholder="e.g. Homeowners aged 35-65 who own their home, have an older HVAC system, and live within 30 miles of Omaha. Also small office buildings and property managers."></textarea>
+          <label for="ideal_customer">Who is your ideal customer? <span class="required">*</span></label>
+          <textarea id="ideal_customer" required placeholder="e.g. Property managers and owners of small office buildings within 30 miles of Omaha, usually with 5 to 50 staff and an older HVAC system."></textarea>
           <span class="field-hint">Be as specific as possible — industry, location, company size, job title, whatever applies to your business.</span>
         </div>
 
         <div class="form-group">
-          <label>What city, state, or region do you serve? <span class="required">*</span></label>
-          <input type="text" id="service_area" placeholder="e.g. Omaha, NE and surrounding areas within 50 miles">
+          <label for="service_area">What city, state, or region do you serve? <span class="required">*</span></label>
+          <input type="text" id="service_area" required placeholder="e.g. Omaha, NE and surrounding areas within 50 miles">
         </div>
 
         <div class="form-group">
-          <label>What is the main problem you solve for your customers?</label>
+          <label for="problem_solved">What is the main problem you solve for your customers?</label>
           <textarea id="problem_solved" placeholder="e.g. Their heating or AC breaks down and they need it fixed fast. Or their system is old and inefficient and costing them money."></textarea>
         </div>
 
         <div class="form-group">
-          <label>What makes you different from your competitors?</label>
+          <label for="differentiator">What makes you different from your competitors?</label>
           <textarea id="differentiator" placeholder="e.g. Same-day service, family owned for 20 years, best price guarantee, 5-star rated on Google."></textarea>
           <span class="field-hint">We'll weave this into your email copy to make your outreach stand out.</span>
         </div>
@@ -745,8 +758,8 @@
         <div class="section-desc">What do you want to happen when someone replies to one of your cold emails?</div>
 
         <div class="form-group">
-          <label>What is your goal when a lead replies? <span class="required">*</span></label>
-          <div class="radio-grid">
+          <div class="group-label" id="goal-label">What is your goal when a lead replies? <span class="required">*</span></div>
+          <div id="goal" role="radiogroup" aria-labelledby="goal-label" class="radio-grid">
             <label class="radio-card">
               <input type="radio" name="goal" value="book_call">
               <div class="radio-label">
@@ -779,7 +792,7 @@
         </div>
 
         <div class="form-group">
-          <label>Any other details about your goal?</label>
+          <label for="goal_detail">Any other details about your goal?</label>
           <textarea id="goal_detail" placeholder="e.g. We want them to call our office number directly, or fill out our contact form on the website."></textarea>
         </div>
       </div>
@@ -791,8 +804,8 @@
         <div class="section-desc">How and where do you want us to send you the warm leads when someone replies interested?</div>
 
         <div class="form-group">
-          <label>Where should warm leads be delivered? <span class="required">*</span></label>
-          <div class="radio-grid">
+          <div class="group-label" id="delivery-label">Where should warm leads be delivered? <span class="required">*</span></div>
+          <div id="delivery" role="radiogroup" aria-labelledby="delivery-label" class="radio-grid">
             <label class="radio-card">
               <input type="radio" name="delivery" value="email_forward">
               <div class="radio-label">
@@ -811,14 +824,14 @@
         </div>
 
         <div class="form-group">
-          <label>Lead delivery email address <span class="required">*</span></label>
-          <input type="email" id="lead_email" placeholder="owner@yourbusiness.com">
+          <label for="lead_email">Lead delivery email address <span class="required">*</span></label>
+          <input type="email" id="lead_email" autocomplete="email" required placeholder="owner@yourbusiness.com">
           <span class="field-hint">This can be the same as your contact email above or a different address. This is where interested replies will land.</span>
         </div>
 
         <div class="form-group">
-          <label>Lead delivery phone number (if you selected text alerts)</label>
-          <input type="tel" id="lead_phone" placeholder="(555) 000-0000">
+          <label for="lead_phone">Lead delivery phone number (if you selected text alerts)</label>
+          <input type="tel" id="lead_phone" autocomplete="tel" placeholder="(555) 000-0000">
         </div>
       </div>
 
@@ -829,13 +842,13 @@
         <div class="section-desc">Any competitors to avoid, past experience with cold email, things that haven't worked, specific language you want us to use or avoid — anything helps.</div>
 
         <div class="form-group">
-          <label>Any competitors we should NOT contact on your behalf?</label>
+          <label for="competitors">Any competitors we should NOT contact on your behalf?</label>
           <input type="text" id="competitors" placeholder="e.g. Don't email anyone from ABC Roofing or XYZ HVAC">
         </div>
 
         <div class="form-group">
-          <label>Any previous cold email experience?</label>
-          <div class="radio-grid" style="grid-template-columns: 1fr 1fr 1fr; gap: 0.6rem;">
+          <div class="group-label" id="experience-label">Any previous cold email experience?</div>
+          <div id="experience" role="radiogroup" aria-labelledby="experience-label" class="radio-grid three">
             <label class="radio-card">
               <input type="radio" name="experience" value="never">
               <div class="radio-label">
@@ -858,25 +871,26 @@
         </div>
 
         <div class="form-group">
-          <label>Anything else you want us to know?</label>
+          <label for="other_notes">Anything else you want us to know?</label>
           <textarea id="other_notes" placeholder="Any extra context, questions, or specific requests for your campaign..."></textarea>
         </div>
       </div>
 
       <!-- SUBMIT -->
       <div class="submit-wrap">
-        <button class="submit-btn" onclick="handleSubmit()">Submit Onboarding Form — Let's Go</button>
-        <p class="submit-note">We'll review your answers and reach out to max@sendfluxmedia.com within 1 business day to confirm your campaign details before anything goes live.</p>
+        <div class="form-error" id="form-error" role="alert" hidden></div>
+        <button type="submit" class="submit-btn">Submit Onboarding Form — Let's Go</button>
+        <p class="submit-note">We'll review your answers and email you within 1 business day to confirm your campaign details before anything goes live.</p>
       </div>
 
-    </div>
+    </form>
 
     <!-- SUCCESS STATE -->
     <div class="success-screen" id="success-screen">
       <div class="success-icon">
         <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
       </div>
-      <h2>You're All Set.</h2>
+      <h2 id="success-title" tabindex="-1">You're All Set.</h2>
       <p>We've received your onboarding information. Our team will review everything and get back to you within 1 business day to confirm your campaign setup.</p>
       <p>Keep an eye on <strong id="confirm-email" style="color:var(--white);"></strong> — that's where your confirmation and warm leads will land.</p>
       <div class="success-next">
@@ -948,87 +962,157 @@
 </div>
 
 <script>
-async function handleSubmit() {
-  const fname = document.getElementById('fname').value.trim();
-  const lname = document.getElementById('lname').value.trim();
-  const business = document.getElementById('business_name').value.trim();
-  const email = document.getElementById('email').value.trim();
-  const leadEmail = document.getElementById('lead_email').value.trim();
-  const whatYouDo = document.getElementById('what_you_do').value.trim();
-  const idealCustomer = document.getElementById('ideal_customer').value.trim();
-  const serviceArea = document.getElementById('service_area').value.trim();
-  const goal = document.querySelector('input[name="goal"]:checked');
-  const delivery = document.querySelector('input[name="delivery"]:checked');
+(function () {
+  const form = document.getElementById('onboarding-form');
+  const btn = form.querySelector('.submit-btn');
+  const formError = document.getElementById('form-error');
+  const btnText = btn.textContent;
+  const TIMEOUT_MS = 20000;
+  const DRAFT_KEY = 'sendflux-onboarding-draft';
+  const fields = [...form.querySelectorAll('input[id], textarea[id]')];
+  const groups = ['goal', 'delivery', 'experience'];
+  const val = id => document.getElementById(id).value.trim();
+  const picked = name => (form.querySelector('input[name="' + name + '"]:checked') || {}).value || '';
 
-  if (!fname || !lname || !business || !email || !whatYouDo || !idealCustomer || !serviceArea || !leadEmail) {
-    alert('Please fill in all required fields marked with *');
-    return;
+  // Keep the answers in this tab so a reload does not wipe a long form. Cleared once the form is sent.
+  function saveDraft() {
+    const draft = {};
+    fields.forEach(f => { draft[f.id] = f.value; });
+    groups.forEach(g => { draft[g] = picked(g); });
+    try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft)); } catch (e) {}
   }
-
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    alert('Please enter a valid email address.');
-    return;
-  }
-
-  if (!goal) {
-    alert('Please select your campaign goal in Section 03.');
-    return;
-  }
-
-  if (!delivery) {
-    alert('Please select your lead delivery preference in Section 04.');
-    return;
-  }
-
-  const btn = document.querySelector('.submit-btn');
-  btn.textContent = 'Submitting...';
-  btn.disabled = true;
-
-  const payload = {
-    name: fname + ' ' + lname,
-    email: email,
-    business_name: business,
-    website: document.getElementById('website').value.trim(),
-    phone: document.getElementById('phone').value.trim(),
-    what_you_do: whatYouDo,
-    ideal_customer: idealCustomer,
-    service_area: serviceArea,
-    problem_solved: document.getElementById('problem_solved').value.trim(),
-    differentiator: document.getElementById('differentiator').value.trim(),
-    campaign_goal: goal ? goal.value : '',
-    goal_detail: document.getElementById('goal_detail').value.trim(),
-    lead_delivery: delivery ? delivery.value : '',
-    lead_email: leadEmail,
-    lead_phone: document.getElementById('lead_phone').value.trim(),
-    competitors: document.getElementById('competitors').value.trim(),
-    experience: (document.querySelector('input[name="experience"]:checked') || {}).value || '',
-    other_notes: document.getElementById('other_notes').value.trim()
-  };
-
-  try {
-    const res = await fetch('https://formspree.io/f/maqlrypl', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(payload)
+  function restoreDraft() {
+    let draft = null;
+    try { draft = JSON.parse(sessionStorage.getItem(DRAFT_KEY)); } catch (e) {}
+    if (!draft) return;
+    fields.forEach(f => { if (!f.value && typeof draft[f.id] === 'string') f.value = draft[f.id]; });
+    groups.forEach(g => {
+      if (picked(g)) return;
+      const radio = [...form.querySelectorAll('input[name="' + g + '"]')].find(r => r.value === draft[g]);
+      if (radio) radio.checked = true;
     });
-
-    if (res.ok) {
-      document.getElementById('onboarding-form').style.display = 'none';
-      document.getElementById('main-wrap').style.gridTemplateColumns = '1fr';
-      const success = document.getElementById('success-screen');
-      success.classList.add('visible');
-      document.getElementById('confirm-email').textContent = leadEmail;
-    } else {
-      btn.textContent = 'Submit Onboarding Form — Let\'s Go';
-      btn.disabled = false;
-      alert('Something went wrong. Please try again or email max@sendfluxmedia.com directly.');
-    }
-  } catch(e) {
-    btn.textContent = 'Submit Onboarding Form — Let\'s Go';
-    btn.disabled = false;
-    alert('Something went wrong. Please try again or email max@sendfluxmedia.com directly.');
   }
-}
+
+  function setError(id, text) {
+    const el = document.getElementById(id);
+    let note = document.getElementById(id + '-error');
+    if (!text) {
+      if (note) { note.remove(); el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); }
+      return;
+    }
+    if (!note) {
+      note = document.createElement('div');
+      note.id = id + '-error';
+      note.className = 'field-error';
+      el.after(note);
+    }
+    note.textContent = text;
+    el.setAttribute('aria-invalid', 'true');
+    el.setAttribute('aria-describedby', note.id);
+  }
+
+  function showFormError(html) {
+    formError.innerHTML = html;
+    formError.hidden = !html;
+  }
+
+  function validate() {
+    const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    const errors = {};
+    fields.forEach(f => { if (f.required && !f.value.trim()) errors[f.id] = 'Please fill in this field.'; });
+    ['email', 'lead_email'].forEach(id => {
+      if (!errors[id] && !emailOk(val(id))) errors[id] = 'Please enter a full email address, like name@yourbusiness.com.';
+    });
+    if (!picked('goal')) errors.goal = 'Please pick a goal.';
+    if (!picked('delivery')) errors.delivery = 'Please pick how you want your leads delivered.';
+    if (picked('delivery') === 'email_and_sms' && !val('lead_phone')) errors.lead_phone = 'Please add a phone number for text alerts, or choose Forward to My Email.';
+    [...fields.map(f => f.id), 'goal', 'delivery'].forEach(id => setError(id, errors[id]));
+    return Object.keys(errors).length;
+  }
+
+  function onEdit(e) {
+    const id = e.target.type === 'radio' ? e.target.name : e.target.id;
+    if (id) setError(id, '');
+    if (id === 'delivery') setError('lead_phone', '');
+    saveDraft();
+  }
+  form.addEventListener('input', onEdit);
+  form.addEventListener('change', onEdit);
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    if (btn.disabled) return;
+    showFormError('');
+
+    const count = validate();
+    if (count) {
+      showFormError(count === 1 ? 'One answer needs a fix. It is marked above.' : count + ' answers need a fix. They are marked above.');
+      const first = form.querySelector('[aria-invalid="true"]');
+      const target = first.matches('[role="radiogroup"]') ? first.querySelector('input') : first;
+      target.focus({ preventScroll: true });
+      first.scrollIntoView({ block: 'center' });
+      return;
+    }
+
+    btn.textContent = 'Submitting...';
+    btn.disabled = true;
+
+    const payload = {
+      name: val('fname') + ' ' + val('lname'),
+      email: val('email'),
+      business_name: val('business_name'),
+      website: val('website'),
+      phone: val('phone'),
+      what_you_do: val('what_you_do'),
+      ideal_customer: val('ideal_customer'),
+      service_area: val('service_area'),
+      problem_solved: val('problem_solved'),
+      differentiator: val('differentiator'),
+      campaign_goal: picked('goal'),
+      goal_detail: val('goal_detail'),
+      lead_delivery: picked('delivery'),
+      lead_email: val('lead_email'),
+      lead_phone: val('lead_phone'),
+      competitors: val('competitors'),
+      experience: picked('experience'),
+      other_notes: val('other_notes')
+    };
+
+    const abort = new AbortController();
+    const timer = setTimeout(() => abort.abort(), TIMEOUT_MS);
+    try {
+      const res = await fetch('https://formspree.io/f/maqlrypl', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: abort.signal
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+    } catch (err) {
+      const lead = abort.signal.aborted
+        ? 'This is taking too long, so we can\'t tell if your form arrived.'
+        : 'Your form was not sent.';
+      showFormError(lead + ' Your answers are still here. Please try again, or email <a href="mailto:max@sendfluxmedia.com">max@sendfluxmedia.com</a>.');
+      btn.textContent = btnText;
+      btn.disabled = false;
+      return;
+    } finally {
+      clearTimeout(timer);
+    }
+
+    try { sessionStorage.removeItem(DRAFT_KEY); } catch (e) {}
+    form.style.display = 'none';
+    document.querySelector('.page-hero').style.display = 'none';
+    document.querySelector('.steps-bar').style.display = 'none';
+    document.getElementById('main-wrap').style.gridTemplateColumns = '1fr';
+    document.getElementById('confirm-email').textContent = payload.lead_email;
+    document.getElementById('success-screen').classList.add('visible');
+    window.scrollTo(0, 0);
+    document.getElementById('success-title').focus({ preventScroll: true });
+  });
+
+  restoreDraft();
+})();
 </script>
 
 </body>
