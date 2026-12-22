@@ -278,7 +278,7 @@
     padding: 0.8rem 1rem;
     color: var(--white);
     font-family: 'Manrope', sans-serif;
-    font-size: 1rem;
+    font-size: 0.875rem;
     outline: none;
     transition: border-color 0.2s;
     width: 100%;
@@ -345,6 +345,9 @@
   .radio-card input:focus-visible + .radio-label { outline: 2px solid var(--amber-light); outline-offset: 2px; }
 
   .radio-grid.three { grid-template-columns: 1fr 1fr 1fr; gap: 0.6rem; }
+
+  /* Under 16px, iPhones zoom in when a field is tapped */
+  .form-group > input, .form-group > textarea { font-size: 1rem; }
 
   /* ERRORS */
   .field-error { font-size: 0.8rem; color: #ff9b8a; margin-top: 0.1rem; line-height: 1.5; }
